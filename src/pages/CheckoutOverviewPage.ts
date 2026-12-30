@@ -6,16 +6,28 @@ export class CheckoutOverviewPage {
   private readonly taxLabel: Locator;
   private readonly totalLabel: Locator;
   private readonly finishButton: Locator;
+  private readonly lineItems: Locator;
 
   constructor(private readonly page: Page) {
     this.subtotalLabel = page.getByTestId('subtotal-label');
     this.taxLabel = page.getByTestId('tax-label');
     this.totalLabel = page.getByTestId('total-label');
     this.finishButton = page.getByTestId('finish');
+    this.lineItems = page.getByTestId('inventory-item');
   }
 
   async expectLoaded(): Promise<void> {
     await expect(this.page).toHaveURL(/checkout-step-two\.html/);
+  }
+
+  /** Returns the locator for an order line item by product name. */
+  item(productName: string): Locator {
+    return this.lineItems.filter({ hasText: productName });
+  }
+
+  /** The quantity cell of a given product's order line. */
+  quantityOf(productName: string): Locator {
+    return this.item(productName).getByTestId('item-quantity');
   }
 
   /** Parse the numeric item subtotal (before tax). */

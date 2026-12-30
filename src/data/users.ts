@@ -7,19 +7,12 @@ export interface User {
 }
 
 /**
- * The accounts published on the saucedemo login page. The password is shared
- * and sourced from configuration (public demo value).
+ * saucedemo accounts exercised by the suite (the password is shared and sourced
+ * from configuration — a public demo value).
  */
 export const users = {
   standard: { username: 'standard_user', password: appConfig.password },
   lockedOut: { username: 'locked_out_user', password: appConfig.password },
-  problem: { username: 'problem_user', password: appConfig.password },
-  performanceGlitch: {
-    username: 'performance_glitch_user',
-    password: appConfig.password,
-  },
-  error: { username: 'error_user', password: appConfig.password },
-  visual: { username: 'visual_user', password: appConfig.password },
 } as const satisfies Record<string, User>;
 
 /** Expected login error messages (verified against the live app). */

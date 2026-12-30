@@ -13,14 +13,8 @@ export interface OrderPayload {
 export class BooksApiClient {
   constructor(
     private readonly request: APIRequestContext,
-    private token?: string,
+    private readonly token?: string,
   ) {}
-
-  /** Attach a bearer token for subsequent authenticated calls. */
-  withToken(token: string): this {
-    this.token = token;
-    return this;
-  }
 
   getStatus(): Promise<APIResponse> {
     return this.request.get('/status');
@@ -32,16 +26,6 @@ export class BooksApiClient {
 
   getBook(bookId: number): Promise<APIResponse> {
     return this.request.get(`/books/${bookId}`);
-  }
-
-  /** Register an API client and return the raw response (caller reads token). */
-  registerClient(
-    clientName: string,
-    clientEmail: string,
-  ): Promise<APIResponse> {
-    return this.request.post('/api-clients/', {
-      data: { clientName, clientEmail },
-    });
   }
 
   createOrder(payload: OrderPayload): Promise<APIResponse> {

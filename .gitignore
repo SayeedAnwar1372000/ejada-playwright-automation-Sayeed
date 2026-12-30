@@ -9,3 +9,6 @@ node_modules/
 .env
 *.log
 .DS_Store
+
+# Private local notes (implementation walkthrough / interview cheat-sheet)
+NOTES.md

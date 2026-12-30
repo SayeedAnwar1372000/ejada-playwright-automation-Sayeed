@@ -3,7 +3,7 @@ import { HeaderComponent } from '../components/HeaderComponent';
 
 /** Checkout complete / confirmation (`/checkout-complete.html`). */
 export class CheckoutCompletePage {
-  readonly header: HeaderComponent;
+  private readonly header: HeaderComponent;
   private readonly confirmationHeader: Locator;
 
   constructor(private readonly page: Page) {

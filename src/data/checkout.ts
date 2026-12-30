@@ -6,24 +6,17 @@ export interface CheckoutCustomer {
 }
 
 /**
- * Build a unique checkout customer. Uniqueness (via the worker/parallel-safe
- * suffix) keeps data distinct across parallel tests without relying on any
- * shared mutable state.
+ * Build valid checkout customer data. saucedemo's checkout form only requires
+ * non-empty values and stores nothing, so a stateless factory with overrides is
+ * all we need — no shared state, safe under parallel execution.
  */
 export function createCustomer(
   overrides: Partial<CheckoutCustomer> = {},
 ): CheckoutCustomer {
-  const suffix = `${process.pid}-${uniqueCounter()}`;
   return {
-    firstName: `Test-${suffix}`,
+    firstName: 'Test',
     lastName: 'Buyer',
     postalCode: '12345',
     ...overrides,
   };
-}
-
-let counter = 0;
-function uniqueCounter(): number {
-  counter += 1;
-  return counter;
 }

@@ -21,5 +21,3 @@ export const appConfig = {
   /** Shared saucedemo password (public demo value). */
   password: env('SAUCE_PASSWORD', 'secret_sauce'),
 } as const;
-
-export type AppConfig = typeof appConfig;

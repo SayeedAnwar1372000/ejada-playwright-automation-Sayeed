@@ -46,7 +46,7 @@ export const test = base.extend<PageFixtures>({
     const loginPage = new LoginPage(page);
     const inventoryPage = new InventoryPage(page);
     await loginPage.goto();
-    await loginPage.loginAs(users.standard);
+    await loginPage.login(users.standard.username, users.standard.password);
     await inventoryPage.expectLoaded();
     await use(inventoryPage);
   },

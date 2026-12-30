@@ -14,14 +14,16 @@ export class HeaderComponent {
   constructor(page: Page) {
     this.cartLink = page.getByTestId('shopping-cart-link');
     this.cartBadge = page.getByTestId('shopping-cart-badge');
-    this.openMenuButton = page.getByRole('button', { name: 'Open Menu' });
-    this.logoutLink = page.getByRole('link', { name: 'Logout' });
+    // The burger menu uses stable element ids (no data-test hooks).
+    this.openMenuButton = page.locator('#react-burger-menu-btn');
+    this.logoutLink = page.locator('#logout_sidebar_link');
   }
 
   async openCart(): Promise<void> {
     await this.cartLink.click();
   }
 
+  /** Open the burger menu and log out. */
   async logout(): Promise<void> {
     await this.openMenuButton.click();
     await this.logoutLink.click();

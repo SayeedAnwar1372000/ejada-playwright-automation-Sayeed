@@ -21,10 +21,22 @@ export class CheckoutInformationPage {
     await expect(this.page).toHaveURL(/checkout-step-one\.html/);
   }
 
+  async fillFirstName(value: string): Promise<void> {
+    await this.firstName.fill(value);
+  }
+
+  async fillLastName(value: string): Promise<void> {
+    await this.lastName.fill(value);
+  }
+
+  async fillPostalCode(value: string): Promise<void> {
+    await this.postalCode.fill(value);
+  }
+
   async fillCustomer(customer: CheckoutCustomer): Promise<void> {
-    await this.firstName.fill(customer.firstName);
-    await this.lastName.fill(customer.lastName);
-    await this.postalCode.fill(customer.postalCode);
+    await this.fillFirstName(customer.firstName);
+    await this.fillLastName(customer.lastName);
+    await this.fillPostalCode(customer.postalCode);
   }
 
   async continue(): Promise<void> {

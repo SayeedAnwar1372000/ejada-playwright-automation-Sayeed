@@ -37,6 +37,10 @@ export default defineConfig({
     trace: 'retain-on-failure',
     video: 'retain-on-failure',
     screenshot: 'only-on-failure',
+    // Optional slow-motion for watching a headed run: SLOWMO=800 npm run test:headed
+    ...(process.env.SLOWMO
+      ? { launchOptions: { slowMo: Number(process.env.SLOWMO) } }
+      : {}),
   },
 
   projects: [

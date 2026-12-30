@@ -14,13 +14,13 @@ in parallel across **Chrome and Firefox**.
 
 ## 1. Assignment scope
 
-| Area                   | Covered                                                                                                                                                             |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **UI — saucedemo**     | All login scenarios (valid, locked-out, invalid, unknown, required-field, problem/perf users) + full single-product order journey (add → cart → checkout → finish). |
-| **API — Simple Books** | GET (status/books/orders), authenticated POST, out-of-stock & unauthorized negatives, PATCH, DELETE.                                                                |
-| **Framework**          | POM, custom fixtures, data factories, cross-browser (Chrome + Firefox), parallel execution, HTML + JUnit + Allure reporting, CI.                                    |
+| Area                   | Covered                                                                                                                                                                    |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **UI — saucedemo**     | Login scenarios (valid, locked-out, invalid, unknown, required-field, error-dismiss, access control) + full single-product order journey (add → cart → checkout → finish). |
+| **API — Simple Books** | GET (status/books/orders), authenticated POST, out-of-stock & unauthorized negatives, PATCH, DELETE.                                                                       |
+| **Framework**          | POM, custom fixtures, data factories, cross-browser (Chrome + Firefox), parallel execution, HTML + JUnit + Allure reporting, CI.                                           |
 
-19 tests × 2 browsers = **38 test runs**. See the coverage matrix in §17.
+35 tests × 2 browsers = **70 test runs**. See the coverage matrix in §17.
 
 ## 2. Technology stack
 
@@ -77,7 +77,7 @@ docs/ · specs/                Analysis, plan, defects
 
 `LoginPage`, `InventoryPage`, `CartPage`, `CheckoutInformationPage`,
 `CheckoutOverviewPage`, `CheckoutCompletePage`. Pages compose `HeaderComponent`
-(cart badge, cart link, menu/logout) instead of duplicating those locators.
+(cart badge, cart link) instead of duplicating those locators.
 
 ## 7. Fixture strategy (`src/fixtures`)
 
@@ -171,7 +171,7 @@ npm run format:check  # prettier --check
 
 | Req                       | Scenarios                | Status               |
 | ------------------------- | ------------------------ | -------------------- |
-| UI-01 Login (all)         | TC-LOGIN-01..08          | Pass (both browsers) |
+| UI-01 Login + session     | TC-LOGIN-01..12          | Pass (both browsers) |
 | UI-02 Order journey       | TC-ORDER-01, TC-ORDER-02 | Pass (both browsers) |
 | API GET/POST/PATCH/DELETE | TC-API-01..09            | Pass (both browsers) |
 
@@ -184,8 +184,9 @@ Full matrix: [`docs/requirement-analysis.md` §10](docs/requirement-analysis.md)
   item count. TC-ORDER-01 asserts the deterministic signals instead (badge,
   product present, total = subtotal + tax, order confirmation). See
   [`docs/defects.md`](docs/defects.md).
-- `problem_user` / `visual_user` have intentional UI bugs; their tests assert
-  only successful login, not pixel correctness.
+- `problem_user` / `visual_user` have intentional post-login UI bugs; they are
+  intentionally **not** tested, since valid login is already covered and asserting
+  their bugs would encode app defects as expectations.
 - The apps are third-party; outages or API rate limits can cause environmental
   (not framework) failures.
 

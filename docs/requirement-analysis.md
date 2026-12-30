@@ -55,8 +55,9 @@ Live base URL (verified): `https://simple-books-api.click`
 
 ## 3. Acceptance criteria (derived strictly from the brief + verified app behaviour)
 
-- All six accepted saucedemo users' login behaviour is asserted (success → inventory;
-  locked-out → documented error banner; invalid/missing → documented error banner).
+- Login behaviour is asserted across the scenarios the brief names: valid → inventory;
+  locked-out → documented error banner; invalid / missing credentials → documented
+  error banner (and the user stays off the inventory page).
 - The order journey ends on `checkout-complete.html` with the confirmation
   "Thank you for your order!" and an emptied cart badge.
 - API suite exercises GET (status/books/orders), authenticated POST, PATCH and DELETE
@@ -74,8 +75,8 @@ Live base URL (verified): `https://simple-books-api.click`
 
 ## 5. Test data requirements
 
-- saucedemo users catalogue (`standard_user`, `locked_out_user`, `problem_user`,
-  `performance_glitch_user`, `error_user`, `visual_user`) + shared password.
+- saucedemo users exercised by the suite (`standard_user`, `locked_out_user`) +
+  shared password; invalid/unknown credentials are generated inline for negatives.
 - Checkout customer data (first/last/zip) — generated per test, no fixed global state.
 - Books API: a registered client (unique email per worker) → bearer token; an
   in-stock `bookId` (verified: id 1 in stock) and an out-of-stock `bookId`
@@ -103,9 +104,9 @@ Live base URL (verified): `https://simple-books-api.click`
 - **R1 — External app volatility:** saucedemo and the Books API are third-party;
   outages/rate-limits can cause environmental (not framework) failures. Mitigated by
   worker-scoped registration and resilient `data-test` locators.
-- **R2 — `problem_user` / `visual_user`** exhibit intentional UI bugs. Tests assert
-  only that login **succeeds** (reaches inventory), not pixel-level correctness, to
-  avoid encoding app defects as expectations.
+- **R2 — `problem_user` / `visual_user`** exhibit intentional post-login UI bugs.
+  They are intentionally **not** tested: valid login is already covered by
+  TC-LOGIN-01, and asserting their bugs would encode app defects as expectations.
 - **R3 — Books API rate limit** under high worker counts; mitigated as above.
 
 ## 9. Deliverables
@@ -120,27 +121,31 @@ Live base URL (verified): `https://simple-books-api.click`
 Automation status and execution status are filled from the actual run
 (see `README.md` → Test coverage and the final execution summary).
 
-| Req ID | Description                    | Scenario IDs             | Priority | Automation status | Test file                       | Execution status      |
-| ------ | ------------------------------ | ------------------------ | -------- | ----------------- | ------------------------------- | --------------------- |
-| FR-01  | TypeScript                     | (whole repo)             | High     | Done              | `tsconfig.json` (strict)        | Pass                  |
-| FR-02  | Playwright Test                | (whole repo)             | High     | Done              | `playwright.config.ts`          | Pass                  |
-| FR-03  | Cross-browser Chrome & Firefox | all                      | High     | Done              | `playwright.config.ts` projects | Pass                  |
-| FR-04  | Parallel execution             | all                      | High     | Done              | `fullyParallel: true`           | Pass                  |
-| FR-05  | Page Object Model              | all UI                   | High     | Done              | `src/pages/*`                   | Pass                  |
-| FR-06  | Execution reports              | all                      | High     | Done              | html + junit + allure           | Pass                  |
-| FR-07  | README                         | —                        | Medium   | Done              | `README.md`                     | Pass                  |
-| FR-08  | GitHub delivery                | —                        | Medium   | Pending push      | —                               | Not executed (manual) |
-| UI-01  | All login scenarios            | TC-LOGIN-01..08          | High     | Done              | `tests/ui/login.spec.ts`        | Pass                  |
-| UI-02  | Full order journey             | TC-ORDER-01, TC-ORDER-02 | Critical | Done              | `tests/ui/checkout.spec.ts`     | Pass                  |
-| UI-03  | UI cross-browser               | TC-LOGIN-_, TC-ORDER-_   | High     | Done              | both projects                   | Pass                  |
-| UI-04  | UI parallel                    | all                      | High     | Done              | config                          | Pass                  |
-| API-01 | Playwright API tests           | TC-API-01..09            | High     | Done              | `tests/api/books-api.spec.ts`   | Pass                  |
-| API-02 | GET operations                 | TC-API-01,02,03,07       | High     | Done              | same                            | Pass                  |
-| API-03 | POST with token                | TC-API-05,06             | Critical | Done              | same                            | Pass                  |
-| API-04 | PATCH                          | TC-API-08                | High     | Done              | same                            | Pass                  |
-| API-05 | DELETE                         | TC-API-09                | High     | Done              | same                            | Pass                  |
+| Req ID | Description                    | Scenario IDs                                                                                                     | Priority | Automation status | Test file                       | Execution status      |
+| ------ | ------------------------------ | ---------------------------------------------------------------------------------------------------------------- | -------- | ----------------- | ------------------------------- | --------------------- |
+| FR-01  | TypeScript                     | (whole repo)                                                                                                     | High     | Done              | `tsconfig.json` (strict)        | Pass                  |
+| FR-02  | Playwright Test                | (whole repo)                                                                                                     | High     | Done              | `playwright.config.ts`          | Pass                  |
+| FR-03  | Cross-browser Chrome & Firefox | all                                                                                                              | High     | Done              | `playwright.config.ts` projects | Pass                  |
+| FR-04  | Parallel execution             | all                                                                                                              | High     | Done              | `fullyParallel: true`           | Pass                  |
+| FR-05  | Page Object Model              | all UI                                                                                                           | High     | Done              | `src/pages/*`                   | Pass                  |
+| FR-06  | Execution reports              | all                                                                                                              | High     | Done              | html + junit + allure           | Pass                  |
+| FR-07  | README                         | —                                                                                                                | Medium   | Done              | `README.md`                     | Pass                  |
+| FR-08  | GitHub delivery                | —                                                                                                                | Medium   | Pending push      | —                               | Not executed (manual) |
+| UI-01  | All login & session scenarios  | TC-LOGIN-01..12 (incl. both-empty, reload persistence & back-after-logout)                                       | High     | Done              | `tests/ui/login.spec.ts`        | Pass                  |
+| UI-02  | Full order journey             | TC-ORDER-01, TC-ORDER-02                                                                                         | Critical | Done              | `tests/ui/checkout.spec.ts`     | Pass                  |
+| UI-03  | UI cross-browser               | TC-LOGIN-_, TC-ORDER-_                                                                                           | High     | Done              | both projects                   | Pass                  |
+| UI-04  | UI parallel                    | all                                                                                                              | High     | Done              | config                          | Pass                  |
+| API-01 | Playwright API tests           | TC-API-01..21                                                                                                    | High     | Done              | `tests/api/books-api.spec.ts`   | Pass                  |
+| API-02 | GET operations                 | TC-API-03,13 (resource GET); TC-API-01,02,04,05 (catalogue/filters); TC-API-06,07,14,15 (negatives, recommended) | High     | Done              | same                            | Pass                  |
+| API-03 | POST with token                | TC-API-09 (create); TC-API-08,10,11,12 (auth/stock/validation negatives, recommended)                            | Critical | Done              | same                            | Pass                  |
+| API-04 | PATCH                          | TC-API-16 (update); TC-API-17 (not found), TC-API-18 (unauthorized) — recommended                                | High     | Done              | same                            | Pass                  |
+| API-05 | DELETE                         | TC-API-19 (delete); TC-API-20 (not found), TC-API-21 (unauthorized) — recommended                                | High     | Done              | same                            | Pass                  |
 
-> Mandatory = FR-*, UI-01..04, API-01..05. **Additional recommended coverage**
-> (clearly non-mandatory): negative login validations beyond the named three,
-> out-of-stock order rejection, and unauthorized-access API checks — added because a
-> senior suite should cover them, and flagged as such in the test plan.
+> Mandatory = FR-*, UI-01..04, API-01..05. The mandated **GET** is satisfied by the
+> resource reads TC-API-03 / TC-API-07; **TC-API-01 (`GET /status`) is a
+> health/smoke check, not the mandated GET** — it is additional coverage.
+> Other **additional recommended coverage** (clearly non-mandatory): the catalogue
+>
+> - schema check (TC-API-02), negative login validations beyond the named three,
+>   out-of-stock order rejection, and unauthorized-access API checks — added because a
+>   senior suite should cover them, and flagged as such here and in the test plan.
